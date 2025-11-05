@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPMAS Desa - Fitur Penuh Firebase</title>
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> 
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Sistem Informasi Pelayanan Masyarakat (SIPMAS)</h1>
+        <p id="user-info">Memuat...</p>
+        <button id="logout-btn" class="hidden">Logout</button>
+    </header>
+
+    <main>
+        <p id="notifikasi" class="hidden"></p>
+
+        <section id="auth-view">
+            <h2>Login / Daftar Akun</h2>
+            <form id="login-form">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" required>
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Belum punya akun? <a href="#" id="show-register">Daftar di sini</a></p>
+            
+            <form id="register-form" class="hidden">
+                <h3>Daftar Masyarakat Baru</h3>
+                <label for="reg-email">Email:</label>
+                <input type="email" id="reg-email" required>
+                <label for="reg-password">Password (min 6 karakter):</label>
+                <input type="password" id="reg-password" required minlength="6">
+                <button type="submit">Daftar Akun</button>
+                <p>Sudah punya akun? <a href="#" id="show-login">Login</a></p>
+            </form>
+        </section>
+
+        <section id="masyarakat-dashboard" class="hidden">
+            <h2>Ajukan Surat Baru (SIA-11)</h2>
+            <form id="form-permohonan">
+                <label for="jenis_surat">Jenis Surat:</label>
+                <select id="jenis_surat" required>
+                    <option value="" disabled selected>Pilih Jenis Surat</option>
+                    <option value="Surat Pengantar">Surat Pengantar</option>
+                    <option value="Surat Keterangan Usaha">Surat Keterangan Usaha</option>
+                    <option value="Surat Domisili">Surat Domisili</option>
+                </select>
+                <label for="keperluan">Keperluan / Keterangan:</label>
+                <textarea id="keperluan" rows="3" required></textarea>
+                <button type="submit">Ajukan Permohonan</button>
+            </form>
+            
+            <hr>
+
+            <h2>Riwayat & Status Permohonan</h2>
+            <table id="permohonan-list">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Jenis Surat</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="5">Memuat riwayat permohonan...</td></tr> 
+                </tbody>
+            </table>
+
+            <hr>
+            <h2>Informasi & Pengumuman Desa</h2>
+            <div id="masyarakat-pengumuman-list">
+                <p>Memuat pengumuman...</p>
+            </div>
+        </section>
+
+        <section id="admin-dashboard" class="hidden">
+            
+            <h2>Manajemen Permohonan Masuk</h2>
+            <table id="admin-permohonan-list">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Pengaju</th>
+                        <th>Jenis Surat</th>
+                        <th>Status</th>
+                        <th>Aksi Verifikasi/Persetujuan</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <hr>
+            
+            <div id="admin-only-penduduk">
+                <h3>Manajemen Data Penduduk (CRUD)</h3>
+                <form id="form-penduduk">
+                    <input type="hidden" id="penduduk-id">
+                    <label for="penduduk-nama">Nama Lengkap:</label>
+                    <input type="text" id="penduduk-nama" required>
+                    <label for="penduduk-nik">NIK (Unik):</label>
+                    <input type="text" id="penduduk-nik" required pattern="\d{16}" title="NIK harus 16 digit">
+                    <label for="penduduk-alamat">Alamat:</label>
+                    <input type="text" id="penduduk-alamat" required>
+                    
+                    <button type="submit" id="btn-submit-penduduk">Tambah Penduduk</button>
+                    <button type="button" id="btn-cancel-edit" class="hidden">Batal Edit</button>
+                </form>
+
+                <hr>
+                <h4>Daftar Penduduk Terdaftar</h4>
+                <table id="penduduk-list">
+                    <thead>
+                        <tr>
+                            <th>NIK</th>
+                            <th>Nama</th>
+                            <th>Alamat</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            
+            <hr>
+            
+            <div id="admin-only-pengumuman">
+                <h3>Manajemen Pengumuman & Berita</h3>
+
+                <form id="form-pengumuman">
+                    <input type="hidden" id="pengumuman-id">
+                    <label for="pengumuman-judul">Judul Pengumuman/Berita:</label>
+                    <input type="text" id="pengumuman-judul" required>
+
+                    <label for="pengumuman-tipe">Tipe:</label>
+                    <select id="pengumuman-tipe" required>
+                        <option value="Pengumuman">Pengumuman</option>
+                        <option value="Berita">Berita</option>
+                        <option value="Jadwal">Jadwal Kegiatan</option>
+                    </select>
+
+                    <label for="pengumuman-konten">Isi Pengumuman:</label>
+                    <textarea id="pengumuman-konten" rows="4" required></textarea>
+                    
+                    <button type="submit" id="btn-submit-pengumuman">Publikasikan</button>
+                    <button type="button" id="btn-cancel-pengumuman" class="hidden">Batal Edit</button>
+                </form>
+
+                <hr>
+                <h4>Daftar Pengumuman Aktif</h4>
+                <table id="admin-pengumuman-list">
+                    <thead>
+                        <tr>
+                            <th>Tipe</th>
+                            <th>Judul</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SIPMAS Demo Firebase</p>
+    </footer>
+
+    <div id="custom-modal" class="hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>SIPMAS Desa: Alasan Penolakan</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Masukkan alasan penolakan permohonan:</p>
+                <textarea id="modal-alasan" rows="3" required></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-cancel-btn" class="cancel-btn">Batal</button>
+                <button id="modal-submit-btn" class="submit-btn">Tolak Permohonan</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

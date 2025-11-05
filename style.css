@@ -1,0 +1,478 @@
+/* Menerapkan variabel CSS untuk konsistensi Desain Eksklusif */
+:root {
+    /* Palet Warna Deep Navy dan Aksen Emas/Oranye untuk kemewahan */
+    --primary-color: #1a2a47; /* Deep Midnight Blue - Kekuatan dan Kepercayaan */
+    --accent-color: #ffaa33; /* Soft Gold/Amber - Aksen Elegan */
+    --success-color: #4CAF50; 
+    --danger-color: #e91e63;
+    --light-bg: #f0f4f8; /* Latar belakang yang lembut */
+    --card-bg: #ffffff; 
+    --dark-text: #2c3e50;
+    --border-color: #e0e6ed;
+    /* Efek Neumorphism/Kedalaman */
+    --shadow-neumorphic: 8px 8px 15px rgba(26, 42, 71, 0.1), 
+                         -8px -8px 15px rgba(255, 255, 255, 0.9);
+    --shadow-inset: inset 2px 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    /* Font Eksklusif */
+    font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--light-bg); 
+    color: var(--dark-text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6; 
+}
+
+/* --- Header Mewah (Deep Navy) --- */
+header {
+    background-color: var(--primary-color); 
+    color: var(--light-bg);
+    padding: 30px 0; 
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    font-weight: 700; 
+    letter-spacing: 1px;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p#user-info {
+    font-size: 15px;
+    opacity: 0.7;
+    margin: 5px 0 20px;
+}
+
+header button#logout-btn {
+    background-color: var(--accent-color); /* Tombol Logout Aksen Emas */
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 25px; 
+    border-radius: 25px; /* Bentuk pil */
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 10px rgba(255, 170, 51, 0.4);
+}
+
+header button#logout-btn:hover {
+    background-color: #e6952e; 
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(255, 170, 51, 0.6);
+}
+
+/* --- Konten Utama dengan Efek Kedalaman (Neumorphism Ringan) --- */
+main {
+    max-width: 1100px; 
+    margin: 50px auto;
+    padding: 50px;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-neumorphic);
+    border-radius: 20px; 
+    border: 1px solid var(--border-color);
+    transition: box-shadow 0.5s ease;
+}
+
+/* --- Heading Aksen --- */
+h2, h3, h4 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color); /* Garis Aksen */
+    padding-bottom: 15px;
+    margin-top: 0; 
+    margin-bottom: 30px;
+    font-weight: 600; 
+    letter-spacing: 0.5px;
+}
+
+section {
+    margin-bottom: 50px; 
+}
+
+/* --- Form Input dengan Inset Shadow (Soft Pressed Look) --- */
+form label {
+    display: block;
+    margin: 18px 0 6px;
+    font-weight: 500; 
+    color: var(--dark-text);
+    font-size: 16px;
+}
+
+form input[type="email"], 
+form input[type="password"], 
+form input[type="text"], 
+form select, 
+form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 16px;
+    background-color: var(--light-bg); 
+    box-shadow: var(--shadow-inset); /* Efek tombol tertekan */
+    transition: all 0.3s ease;
+}
+
+form input:focus, 
+form select:focus, 
+form textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(255, 170, 51, 0.3); 
+    background-color: var(--card-bg);
+    outline: none;
+}
+
+/* Tombol Aksi Form Utama (Login/Submit) */
+form button {
+    background-color: var(--primary-color); 
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+form button:hover {
+    background-color: #14213d;
+    transform: translateY(-1px);
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Link di dalam Form (Aksen) */
+#auth-view p a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+    transition: color 0.3s ease;
+}
+#auth-view p a:hover {
+    color: #e6952e;
+    text-decoration: underline;
+}
+
+/* Garis Pemisah dengan Margin Mewah */
+hr {
+    border: 0;
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 40px 0;
+}
+
+/* --- Notifikasi (Glassmorphism Ringan) --- */
+#notifikasi {
+    padding: 15px 25px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    /* Glassmorphism Effect */
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Warna Notifikasi Sukses */
+#notifikasi[style*="d4edda"] { 
+    color: var(--success-color);
+    border-left: 5px solid var(--success-color);
+}
+
+/* Warna Notifikasi Gagal */
+#notifikasi[style*="f8d7da"] { 
+    color: var(--danger-color);
+    border-left: 5px solid var(--danger-color);
+}
+
+/* Card Pengumuman Masyarakat */
+.pengumuman-card {
+    background-color: var(--light-bg);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--accent-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.pengumuman-card h4 {
+    border-bottom: none;
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.pengumuman-card p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: var(--dark-text);
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Tabel Data (Desain Grid yang Bersih) --- */
+table {
+    width: 100%;
+    border-collapse: separate; 
+    border-spacing: 0;
+    margin-top: 25px;
+    border-radius: 12px; 
+    overflow: hidden; 
+}
+
+table th, table td {
+    padding: 18px 15px; 
+    text-align: left;
+    font-size: 15px;
+    /* Garis Horizontal */
+    border-bottom: 1px solid var(--border-color);
+    /* Garis Vertikal (Batas Kolom) - Dibuat lebih terang dan jelas */
+    border-right: 1px solid #dcdcdc; /* Lebih terang dan terlihat jelas */
+    transition: background-color 0.2s ease, transform 0.2s ease; /* Transisi untuk hover */
+}
+
+/* Hilangkan garis vertikal di sel data paling kanan */
+table td:last-child {
+    border-right: none;
+}
+
+table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: none;
+}
+table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Efek Hover (Ketika disentuh) - Diperbaiki untuk semua baris data */
+table tbody tr:hover { 
+    background-color: #e9e9e9; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); 
+    transform: translateY(-1px); 
+    cursor: pointer;
+}
+
+/* Tombol Aksi di Tabel (Micro Interaction) */
+table button {
+    padding: 8px 14px;
+    font-size: 14px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+table button:hover {
+    background-color: #e6952e;
+    transform: translateY(-1px);
+}
+
+/* Tombol Hapus/Tolak */
+table button[style*="#f44336"], #admin-permohonan-list button:nth-child(2) {
+    background-color: var(--danger-color) !important;
+    color: white !important;
+    box-shadow: none;
+}
+table button[style*="#f44336"]:hover, #admin-permohonan-list button:nth-child(2):hover {
+    background-color: #c51152 !important;
+    transform: translateY(-1px);
+}
+
+
+/* --- Footer Profesional --- */
+footer {
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+    color: var(--secondary-color);
+    font-size: 14px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+}
+
+/* --- Penyesuaian Khusus Header Tabel Admin (Sesuai Permintaan) --- */
+#admin-permohonan-list th, #penduduk-list th, #admin-pengumuman-list th {
+    text-align: center; 
+    /* Garis pembatas vertikal header */
+    border-right: 1px solid rgba(255, 255, 255, 0.15); 
+    border-bottom: none; 
+}
+/* Menghilangkan garis pembatas di kolom header paling kanan */
+#admin-permohonan-list th:last-child, #penduduk-list th:last-child, #admin-pengumuman-list th:last-child {
+    border-right: none;
+}
+/* Memastikan sel aksi di admin terlihat rapi di tengah */
+#admin-permohonan-list td:last-child, #penduduk-list td:last-child, #admin-pengumuman-list td:last-child {
+    text-align: center;
+}
+
+/* === GAYA MODAL KUSTOM === */
+#custom-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Overlay gelap */
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    max-width: 450px;
+    width: 90%;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    border-bottom: none;
+    padding-bottom: 0;
+    color: white;
+}
+
+.close-btn {
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.close-btn:hover {
+    color: var(--accent-color);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-sizing: border-box;
+    margin-top: 10px;
+    resize: vertical;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: right;
+}
+
+.modal-footer button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: opacity 0.2s;
+}
+
+#modal-submit-btn {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+}
+#modal-cancel-btn {
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--border-color);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Tampilan Responsif (Mobile Keren) --- */
+@media (max-width: 768px) { 
+    main {
+        margin: 20px;
+        padding: 25px;
+        box-shadow: none; 
+        border-radius: 12px;
+    }
+    
+    header h1 {
+        font-size: 24px;
+    }
+
+    header button#logout-btn {
+        width: 90%;
+        margin: 15px auto 0;
+    }
+
+    table tr {
+        margin-bottom: 15px; 
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background-color: var(--card-bg);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+    table td {
+        padding: 12px 10px;
+        font-size: 14px;
+        /* Hilangkan border-right di mobile karena sel sudah full width */
+        border-right: none;
+        text-align: right;
+    }
+    table td::before {
+        font-weight: 700;
+        color: var(--dark-text);
+        opacity: 0.7;
+        text-align: left;
+    }
+    /* Menghilangkan garis pembatas vertikal di mode mobile */
+    #admin-permohonan-list th, #penduduk-list th, #admin-pengumuman-list th {
+        border-right: none !important;
+    }
+}
